@@ -19,7 +19,7 @@ export default function Home() {
   const t = useT();
 
   const marqueeItems = [...t.operations.regions, ...t.societies.orps.map((o) => o.b)].map((x) => (
-    <span className="mx-7 flex items-center gap-7 text-[1.4rem] font-medium text-cream/70">
+    <span className="mx-4 flex items-center gap-4 text-[clamp(1rem,3.2vw,1.4rem)] font-medium text-cream/70 sm:mx-7 sm:gap-7">
       {x}
       <span className="h-1.5 w-1.5 rounded-full bg-acc" />
     </span>
@@ -42,8 +42,8 @@ export default function Home() {
         <Section>
           <div className="grid grid-cols-2 gap-x-8 gap-y-12 md:grid-cols-4">
             {t.hero.stats.map((s, i) => (
-              <Reveal key={s.label} delay={i * 0.06}>
-                <div className="font-display text-[clamp(2.6rem,5vw,4.2rem)] font-bold leading-none">
+              <Reveal key={s.label} delay={i * 0.06} className="text-center md:text-left">
+                <div className="font-display text-[clamp(1.9rem,6vw,4.2rem)] font-bold leading-none">
                   <Counter value={s.value} />
                   <span className="ml-1 text-[0.32em] font-medium text-acc">{s.unit}</span>
                 </div>
@@ -57,8 +57,8 @@ export default function Home() {
         <section id="nosotros" className="relative overflow-hidden px-6 py-24 md:px-10 md:py-32">
           <div className="absolute inset-0 -z-10">
             <WaterImage src="/assets/img/bg/nosotros.jpg" className="opacity-85" />
-            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,10,11,.62),rgba(10,10,11,.4)_45%,rgba(10,10,11,.82))]" />
-            <div className="absolute inset-0 bg-[linear-gradient(90deg,transparent,rgba(10,10,11,.32)_55%,rgba(10,10,11,.6))]" />
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(14,26,43,.62),rgba(14,26,43,.4)_45%,rgba(14,26,43,.82))]" />
+            <div className="absolute inset-0 bg-[linear-gradient(90deg,transparent,rgba(14,26,43,.32)_55%,rgba(14,26,43,.6))]" />
           </div>
           <div className="mx-auto grid max-w-[1500px] gap-12 lg:grid-cols-[0.9fr_1.1fr]">
             <Reveal>
@@ -87,15 +87,16 @@ export default function Home() {
         {/* Operación global (globo 3D) */}
         <section id="operacion" className="relative overflow-hidden px-6 py-24 md:px-10 md:py-32">
           <div className="absolute inset-0 -z-10">
-            <WaterImage src="/assets/img/bg/operacion.jpg" className="opacity-90" />
-            <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,10,11,.82),rgba(10,10,11,.4)_55%,rgba(10,10,11,.12))]" />
+            {/* Fondo estático (sin WebGL) para no competir con el globo 3D */}
+            <Image src="/assets/img/bg/operacion.jpg" alt="" fill sizes="100vw" className="object-cover opacity-90" />
+            <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(14,26,43,.82),rgba(14,26,43,.4)_55%,rgba(14,26,43,.12))]" />
           </div>
           <div className="mx-auto grid max-w-[1500px] items-center gap-14 lg:grid-cols-2">
-            <Reveal>
+            <Reveal className="text-center lg:text-left">
               <span className="label">[ {t.operations.eyebrow} ]</span>
               <h2 className="mt-5 text-[clamp(2.2rem,5vw,4.4rem)] font-bold leading-[0.92]">{t.operations.title}</h2>
-              <p className="mt-7 max-w-[44ch] text-[1.05rem] text-muted">{t.operations.intro}</p>
-              <div className="mt-8 flex flex-wrap gap-2.5">
+              <p className="mt-7 max-w-[44ch] text-[1.05rem] text-muted mx-auto lg:mx-0">{t.operations.intro}</p>
+              <div className="mt-8 flex flex-wrap justify-center gap-2.5 lg:justify-start">
                 {t.operations.regions.map((r) => <span key={r} className="label rounded-full border border-line px-4 py-2 text-cream">{r}</span>)}
               </div>
             </Reveal>
@@ -108,13 +109,13 @@ export default function Home() {
 
         {/* Sociedades — mosaico de logos + ORPs */}
         <Section id="socios">
-          <div className="grid gap-8 lg:grid-cols-[1fr_.8fr] lg:items-end">
+          <div className="grid gap-8 text-center lg:grid-cols-[1fr_.8fr] lg:items-end lg:text-left">
             <Reveal>
               <span className="label">[ {t.societies.eyebrow} ]</span>
-              <h2 className="mt-4 max-w-[18ch] text-[clamp(2rem,4.4vw,3.4rem)] font-bold leading-[0.95]">{t.societies.title}</h2>
+              <h2 className="mt-4 mx-auto max-w-[18ch] text-[clamp(2rem,4.4vw,3.4rem)] font-bold leading-[0.95] lg:mx-0">{t.societies.title}</h2>
             </Reveal>
             <Reveal delay={0.1}>
-              <p className="max-w-[48ch] text-[1.02rem] text-muted lg:pb-2">{t.societies.intro}</p>
+              <p className="mx-auto max-w-[48ch] text-[1.02rem] text-muted lg:mx-0 lg:pb-2">{t.societies.intro}</p>
             </Reveal>
           </div>
 
@@ -184,8 +185,8 @@ export default function Home() {
         <section id="contacto" className="relative overflow-hidden px-6 py-24 md:px-10 md:py-32">
           <div className="absolute inset-0 -z-10">
             <WaterImage src="/assets/img/bg/contacto.jpg" className="opacity-85" />
-            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,10,11,.6),rgba(10,10,11,.42)_50%,rgba(10,10,11,.8))]" />
-            <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,10,11,.5),rgba(10,10,11,.2)_55%,transparent)]" />
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(14,26,43,.6),rgba(14,26,43,.42)_50%,rgba(14,26,43,.8))]" />
+            <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(14,26,43,.5),rgba(14,26,43,.2)_55%,transparent)]" />
           </div>
           <div className="mx-auto grid max-w-[1300px] gap-12 lg:grid-cols-[1fr_1.05fr]">
             <Reveal>

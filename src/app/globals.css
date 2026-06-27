@@ -1,21 +1,21 @@
 @import "tailwindcss";
 
-/* ============ Tokens — Boutique / Awwwards (near-black + crema + acento) ============ */
+/* ============ Tokens — Boutique / Awwwards (azul marino marca + marfil + acento) ============ */
 @theme {
-  /* Lienzo */
-  --color-base: #0a0a0b;
-  --color-surface: #131316;
-  --color-surface-2: #1b1b1f;
+  /* Lienzo — azul marino del logo */
+  --color-base: #0e1a2b;
+  --color-surface: #16243b;
+  --color-surface-2: #1e2d44;
 
   /* Texto */
   --color-cream: #efece3;
   --color-ink: #efece3;
-  --color-muted: #b6b3a9;
-  --color-faint: #87847c;
+  --color-muted: #aab4c2;
+  --color-faint: #7e8a99;
 
-  /* Acento coral / terracota */
-  --color-acc: #e2725b;
-  --color-acc-deep: #c85a44;
+  /* Acento azul acero (monocromático con la marca) */
+  --color-acc: #5e8cb5;
+  --color-acc-deep: #3e6e96;
 
   /* Líneas */
   --color-line: rgba(239, 236, 227, 0.12);
@@ -70,7 +70,7 @@ p {
 
 ::selection {
   background: var(--color-acc);
-  color: #04121f;
+  color: #0e1a2b;
 }
 
 :focus-visible {
@@ -123,7 +123,7 @@ p {
 }
 .btn-primary {
   background: var(--color-cream);
-  color: #0a0a0b;
+  color: #0e1a2b;
 }
 .btn-primary:hover {
   background: var(--color-acc);
@@ -184,7 +184,7 @@ p {
 }
 .cursor-ring.hover {
   border-color: var(--color-acc);
-  background: rgba(226, 114, 91, 0.1);
+  background: rgba(94, 140, 181, 0.12);
 }
 
 @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }

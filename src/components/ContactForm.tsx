@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useT } from "@/i18n/lang";
+import { FishyButton } from "@/components/ui/fishy-button";
 
 export function ContactForm() {
   const { contact } = useT();
@@ -57,9 +58,11 @@ export function ContactForm() {
         <span className="mb-1.5 block text-[0.82rem] text-muted">{f.message}</span>
         <textarea name="message" rows={4} required placeholder={f.placeholderMessage} className={`${field} resize-y`} />
       </label>
-      <button type="submit" className="btn btn-primary mt-5 w-full justify-center">
-        {f.send}
-      </button>
+      <div className="mt-5">
+        <FishyButton type="submit" width="100%" height="56px" borderRadius="16px">
+          {f.send}
+        </FishyButton>
+      </div>
       {status === "ok" && <p className="mt-3 text-[0.9rem] font-medium text-acc">{f.ok}</p>}
       {status === "err" && <p className="mt-3 text-[0.9rem] font-medium text-red-400">{f.err}</p>}
       <p className="mt-3 text-center text-[0.78rem] text-faint">{f.priv}</p>

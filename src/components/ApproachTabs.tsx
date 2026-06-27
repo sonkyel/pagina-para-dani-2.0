@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { useT } from "@/i18n/lang";
+import FishSchoolBackground from "@/components/ui/fish-school-background";
+import { FishyButton } from "@/components/ui/fishy-button";
 
 type TabId = "servicios" | "cadena" | "sostenibilidad" | "calidad";
 
@@ -41,8 +43,9 @@ export function ApproachTabs() {
   return (
     <section ref={sectionRef} id="enfoque" className="relative overflow-hidden px-6 py-24 md:px-10 md:py-32">
       <div className="absolute inset-0 -z-10">
-        <img src="/assets/img/bg/enfoque.jpg" alt="" aria-hidden="true" className="h-full w-full object-cover opacity-45" />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,10,11,.78),rgba(10,10,11,.5)_45%,rgba(10,10,11,.9))]" />
+        {/* Banco de peces (partículas) en lugar de la foto */}
+        <FishSchoolBackground className="absolute inset-0" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(14,26,43,.55),rgba(14,26,43,.2)_45%,rgba(14,26,43,.75))]" />
       </div>
       {/* anclas invisibles para deep-link desde el nav */}
       <span id="servicios" className="absolute -top-24" />
@@ -59,23 +62,41 @@ export function ApproachTabs() {
           </div>
         </div>
 
-        {/* Barra de pestañas */}
-        <div className="mt-10 flex justify-start gap-2 overflow-x-auto border-y border-line py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {/* Móvil/tablet: pills compactas centradas (sin sobrecargar) */}
+        <div className="mt-10 flex flex-wrap justify-center gap-2 lg:hidden">
           {tabs.map((tb) => (
             <button
               key={tb.id}
               type="button"
               onClick={() => setTab(tb.id)}
-              aria-selected={tab === tb.id}
-              className={`relative shrink-0 rounded-full px-5 py-2.5 text-[0.95rem] font-medium transition-colors duration-300 ${
-                tab === tb.id ? "text-[#0a0a0b]" : "text-muted hover:text-cream"
+              aria-current={tab === tb.id ? "true" : undefined}
+              className={`rounded-full border px-4 py-2 text-[0.9rem] font-medium transition-colors duration-300 ${
+                tab === tb.id
+                  ? "border-transparent bg-cream text-[#0e1a2b]"
+                  : "border-line text-muted hover:text-cream"
               }`}
             >
-              {tab === tb.id && (
-                <motion.span layoutId="tabpill" className="absolute inset-0 -z-10 rounded-full bg-cream" transition={{ type: "spring", stiffness: 380, damping: 32 }} />
-              )}
               {tb.label}
             </button>
+          ))}
+        </div>
+
+        {/* Escritorio: botones-pez (solo la activa anima) */}
+        <div className="mt-10 hidden justify-start gap-3 py-4 lg:flex">
+          {tabs.map((tb) => (
+            <div
+              key={tb.id}
+              aria-current={tab === tb.id ? "true" : undefined}
+              className={`shrink-0 rounded-[14px] transition-all duration-300 ${
+                tab === tb.id
+                  ? "opacity-100 ring-2 ring-acc/70 ring-offset-2 ring-offset-base"
+                  : "opacity-55 hover:opacity-90"
+              }`}
+            >
+              <FishyButton type="button" width="180px" height="48px" borderRadius="14px" paused={tab !== tb.id} onClick={() => setTab(tb.id)}>
+                {tb.label}
+              </FishyButton>
+            </div>
           ))}
         </div>
 

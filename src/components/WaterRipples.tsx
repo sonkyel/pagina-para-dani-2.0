@@ -81,9 +81,10 @@ export function WaterRipples() {
           ripples.splice(i, 1);
           continue;
         }
-        const ease = 1 - Math.pow(1 - p, 3); // easeOutCubic
+        const pc = p < 0 ? 0 : p; // evita radios/alfas negativos por desfases de reloj
+        const ease = 1 - Math.pow(1 - pc, 3); // easeOutCubic
         const radius = 4 + ease * MAX_R;
-        const alpha = (1 - p) * 0.09;
+        const alpha = (1 - pc) * 0.09;
         // un único anillo fino y tenue (crema)
         ctx!.beginPath();
         ctx!.arc(r.x, r.y, radius, 0, Math.PI * 2);

@@ -17,23 +17,23 @@ export function HeroScrollVideo() {
       <img src={POSTER} alt="" aria-hidden="true" className="absolute inset-0 hidden h-full w-full object-cover motion-reduce:block" />
 
       {/* Velos */}
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,10,11,.55)_0%,rgba(10,10,11,.15)_38%,rgba(10,10,11,.92)_100%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(14,26,43,.55)_0%,rgba(14,26,43,.15)_38%,rgba(14,26,43,.92)_100%)]" />
 
-      {/* Contenido */}
-      <div className="relative flex flex-1 items-end">
+      {/* Contenido (en móvil arranca bajo el nav para no solaparse) */}
+      <div className="relative flex flex-1 items-start pt-28 md:items-end md:pt-0">
         <div className="mx-auto w-full max-w-[1500px] px-6 pb-12 md:px-10 md:pb-16">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-center md:justify-between">
             <span className="label">[ {hero.eyebrow} ]</span>
             <span className="label-muted hidden md:block">(scroll)</span>
           </div>
-          <h1 className="display mt-6 text-[clamp(3.2rem,12vw,11rem)] text-cream">
+          <h1 className="display mt-6 text-center text-[clamp(2.4rem,11vw,11rem)] text-cream md:text-left">
             {hero.titleLead}
             <br />
             <span className="text-acc">{hero.titleAccent}</span>
           </h1>
-          <div className="mt-8 flex flex-col gap-7 border-t border-line pt-7 md:flex-row md:items-end md:justify-between">
+          <div className="mt-8 flex flex-col items-center gap-7 border-t border-line pt-7 text-center md:flex-row md:items-end md:justify-between md:text-left">
             <p className="max-w-[44ch] text-[1.05rem] leading-relaxed text-muted">{hero.lead}</p>
-            <div className="flex shrink-0 flex-wrap items-center gap-3">
+            <div className="flex shrink-0 flex-wrap items-center justify-center gap-3 md:justify-start">
               <a href={hero.ctaPrimary.href} className="btn btn-primary">
                 {hero.ctaPrimary.label}
                 <Arrow />

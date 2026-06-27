@@ -76,12 +76,12 @@ export default function OperationsGlobe3D() {
       diffuse: 1.2,
       mapSamples: 16000,
       mapBrightness: 5.4,
-      baseColor: [0.28, 0.3, 0.34],
-      markerColor: [0.886, 0.447, 0.357],
-      glowColor: [0.45, 0.27, 0.22],
+      baseColor: [0.2, 0.26, 0.36],
+      markerColor: [0.369, 0.549, 0.71],
+      glowColor: [0.18, 0.27, 0.36],
       markers: MARKERS,
       arcs: ARCS,
-      arcColor: [0.886, 0.447, 0.357],
+      arcColor: [0.369, 0.549, 0.71],
       arcWidth: 0.5,
       arcHeight: 0.4,
     });
@@ -133,7 +133,7 @@ export default function OperationsGlobe3D() {
 
   return (
     <div ref={wrapRef} className="relative mx-auto aspect-square w-full max-w-[460px]">
-      <div className="absolute inset-0 rounded-full opacity-40 blur-2xl" style={{ background: "radial-gradient(circle, rgba(226,114,91,.28), transparent 65%)" }} />
+      <div className="absolute inset-0 rounded-full opacity-40 blur-2xl" style={{ background: "radial-gradient(circle, rgba(94,140,181,.28), transparent 65%)" }} />
       {enabled === false ? (
         <OperationsGlobeSVG />
       ) : (
@@ -157,12 +157,12 @@ function OperationsGlobeSVG() {
           <stop offset="100%" stopColor="#081428" />
         </radialGradient>
       </defs>
-      <circle cx="200" cy="200" r="150" fill="url(#g3)" stroke="rgba(226,114,91,.35)" strokeWidth="1" />
+      <circle cx="200" cy="200" r="150" fill="url(#g3)" stroke="rgba(94,140,181,.35)" strokeWidth="1" />
       {[40, 80, 120].map((r) => (
-        <ellipse key={r} cx="200" cy="200" rx={r} ry="150" fill="none" stroke="rgba(200,170,160,.16)" strokeWidth="1" />
+        <ellipse key={r} cx="200" cy="200" rx={r} ry="150" fill="none" stroke="rgba(170,184,204,.16)" strokeWidth="1" />
       ))}
       {[-90, -45, 0, 45, 90].map((o) => (
-        <line key={o} x1="52" y1={200 + o} x2="348" y2={200 + o} stroke="rgba(200,170,160,.12)" strokeWidth="1" />
+        <line key={o} x1="52" y1={200 + o} x2="348" y2={200 + o} stroke="rgba(170,184,204,.12)" strokeWidth="1" />
       ))}
       {[
         "M150 150 Q200 90 250 165",
@@ -170,7 +170,7 @@ function OperationsGlobeSVG() {
         "M250 165 Q235 235 175 250",
         "M150 150 Q110 200 132 245",
       ].map((d, i) => (
-        <path key={i} d={d} fill="none" stroke="#e2725b" strokeWidth="1.4" opacity=".85" />
+        <path key={i} d={d} fill="none" stroke="#5e8cb5" strokeWidth="1.4" opacity=".85" />
       ))}
       {[
         { x: 150, y: 150 }, { x: 250, y: 165 }, { x: 175, y: 250 },
@@ -178,8 +178,8 @@ function OperationsGlobeSVG() {
         { x: 240, y: 120 }, { x: 120, y: 195 }, { x: 300, y: 250 }, { x: 200, y: 130 },
       ].map((n, i) => (
         <g key={i}>
-          <circle cx={n.x} cy={n.y} r={i < 3 ? 8 : 5} fill="rgba(226,114,91,.18)" />
-          <circle cx={n.x} cy={n.y} r={i < 3 ? 3.4 : 2.2} fill="#e2725b" />
+          <circle cx={n.x} cy={n.y} r={i < 3 ? 8 : 5} fill="rgba(94,140,181,.18)" />
+          <circle cx={n.x} cy={n.y} r={i < 3 ? 3.4 : 2.2} fill="#5e8cb5" />
         </g>
       ))}
     </svg>

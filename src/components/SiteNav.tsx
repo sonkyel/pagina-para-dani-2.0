@@ -24,7 +24,7 @@ export function SiteNav() {
           <button
             type="button"
             onClick={() => setLocale(l)}
-            className={`uppercase transition-colors ${locale === l ? "text-cream" : "text-faint hover:text-cream"}`}
+            className={`px-2 py-1.5 uppercase transition-colors ${locale === l ? "text-cream" : "text-faint hover:text-cream"}`}
           >
             {l}
           </button>
@@ -58,7 +58,7 @@ export function SiteNav() {
 
         <div className="flex items-center gap-4 md:hidden">
           <LangToggle />
-          <button type="button" aria-label="Menú" aria-expanded={open} onClick={() => setOpen((v) => !v)} className="relative flex h-10 w-10 items-center justify-center">
+          <button type="button" aria-label="Menú" aria-expanded={open} onClick={() => setOpen((v) => !v)} className="relative flex h-11 w-11 items-center justify-center">
             <span className={`absolute h-0.5 w-6 rounded bg-cream transition-all duration-300 ${open ? "rotate-45" : "-translate-y-1.5"}`} />
             <span className={`absolute h-0.5 w-6 rounded bg-cream transition-all duration-300 ${open ? "-rotate-45" : "translate-y-1.5"}`} />
           </button>

@@ -82,11 +82,11 @@ export function CustomCursor() {
       <div ref={fishRef} className="cursor-fish" style={{ opacity: 0 }} aria-hidden="true">
         <svg viewBox="0 0 26 18" width="30" height="20" aria-hidden="true">
           {/* cola */}
-          <path d="M7 9 L1 4.5 L1 13.5 Z" fill="#e2725b" stroke="#efece3" strokeWidth="0.8" strokeLinejoin="round" />
+          <path d="M7 9 L1 4.5 L1 13.5 Z" fill="#5e8cb5" stroke="#efece3" strokeWidth="0.8" strokeLinejoin="round" />
           {/* cuerpo (mira a la derecha) */}
-          <path d="M6.5 9 C8 3.8 19 3.8 22.5 9 C19 14.2 8 14.2 6.5 9 Z" fill="#e2725b" stroke="#efece3" strokeWidth="0.8" strokeLinejoin="round" />
+          <path d="M6.5 9 C8 3.8 19 3.8 22.5 9 C19 14.2 8 14.2 6.5 9 Z" fill="#5e8cb5" stroke="#efece3" strokeWidth="0.8" strokeLinejoin="round" />
           {/* ojo */}
-          <circle cx="18.5" cy="7.8" r="1.25" fill="#0a0a0b" />
+          <circle cx="18.5" cy="7.8" r="1.25" fill="#0e1a2b" />
         </svg>
       </div>
     </>
