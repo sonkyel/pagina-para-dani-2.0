@@ -152,23 +152,23 @@ p {
 }
 
 /* ============ Cursor personalizado ============ */
-@media (pointer: fine) {
-  .has-cursor,
-  .has-cursor * {
-    cursor: none;
-  }
+/* La clase .has-cursor solo se añade tras detectar un ratón real (mousemove),
+   así que aquí ocultamos el cursor nativo sin gate de media query. */
+.has-cursor,
+.has-cursor * {
+  cursor: none !important;
 }
-.cursor-dot {
+.cursor-fish {
   position: fixed;
   top: 0;
   left: 0;
   z-index: 9999;
   pointer-events: none;
-  height: 7px;
-  width: 7px;
-  border-radius: 9999px;
-  background: var(--color-acc);
-  transform: translate(-50%, -50%);
+  transform-origin: center;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.35));
+}
+.cursor-fish svg {
+  display: block;
 }
 .cursor-ring {
   position: fixed;

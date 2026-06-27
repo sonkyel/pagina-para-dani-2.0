@@ -53,17 +53,12 @@ export function HorizontalCases() {
         <Image src={c.image} alt={c.title} fill sizes="(max-width:1024px) 100vw, 40vw" className="object-cover" />
         <span className="label absolute left-5 top-5 rounded-full bg-base/70 px-3 py-1.5 backdrop-blur-md">{c.badge}</span>
       </div>
-      <div className="flex flex-1 flex-col p-7">
+      <div className="flex flex-1 flex-col p-6 md:p-7">
         <span className="label-muted">{c.location}</span>
-        <h3 className="mt-3 text-[1.5rem] font-bold leading-tight">{c.title}</h3>
-        <p className="mt-3 text-[0.98rem] text-muted">{c.lead}</p>
+        <h3 className="mt-3 text-[1.25rem] font-bold leading-tight md:text-[1.5rem]">{c.title}</h3>
+        <p className="mt-3 text-[0.95rem] text-muted md:text-[0.98rem]">{c.lead}</p>
         <div className="mt-auto border-t border-line pt-5">
-          <p className="text-[0.95rem] leading-relaxed text-muted">
-            {/^\d/.test(c.result.big) && (
-              <span className="mr-1.5 font-display text-[1.6rem] font-bold leading-none text-acc align-baseline">{c.result.big}</span>
-            )}
-            {c.result.text}
-          </p>
+          <p className="text-[0.92rem] leading-relaxed text-muted md:text-[0.95rem]">{c.result.text}</p>
         </div>
       </div>
     </article>

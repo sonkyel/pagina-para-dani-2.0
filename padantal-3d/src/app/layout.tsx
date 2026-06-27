@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, Inter, Space_Mono } from "next/font/google";
 import "./globals.css";
 import { LangProvider } from "@/i18n/lang";
 import { CustomCursor } from "@/components/CustomCursor";
+import { WaterRipples } from "@/components/WaterRipples";
 import { CookieBanner } from "@/components/CookieBanner";
 
 // Display gigante (boutique)
@@ -56,6 +57,7 @@ export default function RootLayout({
     >
       <body className="min-h-full">
         <CustomCursor />
+        <WaterRipples />
         <LangProvider>
           {children}
           <CookieBanner />
