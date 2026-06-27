@@ -1,29 +1,50 @@
-# Agent skills (no forman parte del sitio)
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# Agent skills / source material (no forman parte del sitio)
 .agents/
 .codex/
 .gemini/
-skills-lock.json
-
-# Material de origen
-*.pdf
-
-# Temp / cache
 .firecrawl/
+skills-lock.json
+*.pdf
 *.tmp
 
-# Dependencias / build (proyecto 3D futuro)
-node_modules/
-.next/
-dist/
-.vercel/
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
 
-# Entorno
-.env
-.env.local
+# testing
+/coverage
 
-# OS
-Thumbs.db
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
 .DS_Store
+*.pem
 
-# Editor
-.vscode/
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
